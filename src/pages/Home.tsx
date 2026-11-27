@@ -1,0 +1,42 @@
+import { useEffect } from 'react'
+import { Navbar } from '../components/layout/Navbar'
+import { Footer } from '../components/layout/Footer'
+import { WhatsAppButton } from '../components/layout/WhatsAppButton'
+import { Hero } from '../components/sections/Hero'
+import { Portfolio } from '../components/sections/Portfolio'
+import { Services } from '../components/sections/Services'
+import { Benefits } from '../components/sections/Benefits'
+import { Process } from '../components/sections/Process'
+import { About } from '../components/sections/About'
+import { CTA } from '../components/sections/CTA'
+import { Contact } from '../components/sections/Contact'
+
+export default function Home() {
+  useEffect(() => {
+    document.title = 'Vantage Web · Diseño y desarrollo de páginas web'
+    // Al volver desde una demo con un ancla (p. ej. /#disenos), desplaza a esa sección.
+    const id = location.hash.slice(1)
+    if (id) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView())
+  }, [])
+
+  return (
+    <>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-ink">
+        Saltar al contenido
+      </a>
+      <Navbar />
+      <main id="main">
+        <Hero />
+        <Portfolio />
+        <Services />
+        <Benefits />
+        <Process />
+        <About />
+        <CTA />
+        <Contact />
+      </main>
+      <Footer />
+      <WhatsAppButton />
+    </>
+  )
+}
