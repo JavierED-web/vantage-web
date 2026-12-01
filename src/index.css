@@ -112,6 +112,56 @@
   transform: none;
 }
 
+/* ---------- Demo de menú QR ---------- */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+@keyframes app-open {
+  from { opacity: 0; transform: translateY(18px) scale(0.92); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes scan-sweep {
+  0% { top: 4%; opacity: 0; }
+  10% { opacity: 1; }
+  50% { top: 92%; }
+  90% { opacity: 1; }
+  100% { top: 4%; opacity: 0; }
+}
+@keyframes phone-buzz {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-3px) rotate(-0.4deg); }
+  40% { transform: translateX(3px) rotate(0.4deg); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(2px); }
+}
+@keyframes qr-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(33 150 255 / 0); }
+  50% { box-shadow: 0 0 0 8px rgb(33 150 255 / 0.18), 0 0 40px 6px rgb(33 150 255 / 0.35); }
+}
+@keyframes pill-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes qr-dash {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes zoom-through {
+  to { opacity: 0; transform: scale(1.6); filter: blur(6px); }
+}
+.animate-fade-in { animation: fade-in 0.25s ease-out both; }
+.sheet-up { animation: sheet-up 0.42s cubic-bezier(0.2, 0.9, 0.25, 1) both; }
+.app-open { animation: app-open 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.scan-line { animation: scan-sweep 1.6s ease-in-out infinite; }
+.phone-buzz { animation: phone-buzz 0.35s linear 1; }
+.qr-glow { animation: qr-glow 1.2s ease-in-out infinite; }
+.pill-in { animation: pill-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+.zoom-through { animation: zoom-through 0.6s cubic-bezier(0.5, 0, 0.75, 0) forwards; }
+
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
 

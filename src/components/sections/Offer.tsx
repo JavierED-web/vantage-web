@@ -1,7 +1,7 @@
-import { ArrowUpRight, Check, Sparkles, Zap } from 'lucide-react'
+import { ArrowUpRight, Check, QrCode, Sparkles, Zap } from 'lucide-react'
 import { launchOffer, plans, formatCOP } from '../../data/offer'
 import { messages, whatsappLink } from '../../config/site'
-import { cn } from '../../lib/utils'
+import { cn, scrollToId } from '../../lib/utils'
 import { SectionHeading } from '../ui/SectionHeading'
 import { Reveal } from '../ui/Reveal'
 import { buttonClass } from '../ui/Button'
@@ -109,6 +109,11 @@ export function Offer() {
                     </li>
                   ))}
                 </ul>
+                {plan.id === 'menu' && (
+                  <a href="#menu-qr" onClick={(e) => { e.preventDefault(); scrollToId('menu-qr') }} className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-electric-300 hover:text-white">
+                    <QrCode className="size-4" aria-hidden /> Probar la demo interactiva
+                  </a>
+                )}
                 <a
                   href={whatsappLink(messages.plan(plan.name))}
                   target="_blank"

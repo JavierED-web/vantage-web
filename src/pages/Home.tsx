@@ -11,6 +11,7 @@ import { About } from '../components/sections/About'
 import { CTA } from '../components/sections/CTA'
 import { Contact } from '../components/sections/Contact'
 import { Offer } from '../components/sections/Offer'
+import { QRMenuDemo } from '../components/sections/QRMenuDemo'
 
 export default function Home() {
   useEffect(() => {
@@ -33,6 +34,7 @@ export default function Home() {
         <Benefits />
         <Process />
         <Offer />
+        <QRMenuDemo />
         <About />
         <CTA />
         <Contact />
