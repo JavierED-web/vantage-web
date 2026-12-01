@@ -4,6 +4,8 @@ import { img } from '../../lib/utils'
 export const auraFont = { fontFamily: '"Cormorant Garamond", Georgia, serif' }
 
 export default function RestaurantHero({ preview }: DemoHeroProps) {
+  // En la miniatura del portafolio el título no es un encabezado (evita varios h1 en la página).
+  const Title = preview ? 'p' : 'h1'
   return (
     <div className="@container bg-[#0D0B09] text-[#EDE6DA]">
       <section className="relative flex min-h-[640px] flex-col overflow-hidden @5xl:min-h-[800px]">
@@ -30,9 +32,9 @@ export default function RestaurantHero({ preview }: DemoHeroProps) {
 
         <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-6 pb-20 text-center">
           <p className="text-xs tracking-[0.4em] text-[#C8A96A] uppercase">Cocina de autor · Desde 2019</p>
-          <h1 className="mt-6 text-6xl leading-[0.95] font-medium @5xl:text-[8.5rem]" style={auraFont}>
+          <Title className="mt-6 text-6xl leading-[0.95] font-medium @5xl:text-[8.5rem]" style={auraFont}>
             Sabores que <em className="text-[#C8A96A]">se recuerdan</em>
-          </h1>
+          </Title>
           <p className="mt-6 max-w-lg text-lg text-[#EDE6DA]/70">
             Un menú de temporada creado con productores locales, servido en un espacio pensado para conversar sin prisa.
           </p>

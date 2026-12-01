@@ -16,12 +16,12 @@ import {
   Download,
   UtensilsCrossed,
 } from 'lucide-react'
-import { messages, whatsappLink } from '../../config/site'
+import { messages, contactLink } from '../../config/site'
 import { useInView } from '../../hooks'
 import { cn, img } from '../../lib/utils'
 import { Reveal } from '../ui/Reveal'
 import { buttonClass } from '../ui/Button'
-import { WhatsAppIcon } from '../layout/WhatsAppButton'
+import { ContactIcon } from '../layout/WhatsAppButton'
 import { Phone } from '../qr-demo/Phone'
 import { TableCard, type ScanStage } from '../qr-demo/TableCard'
 import { TableScene } from '../qr-demo/TableScene'
@@ -39,8 +39,8 @@ const steps = [
 ]
 
 const benefits = [
-  { icon: PencilLine, title: 'Actualiza precios cuando quieras' },
-  { icon: TicketX, title: 'Marca productos agotados al instante' },
+  { icon: PencilLine, title: 'Precios siempre actualizados' },
+  { icon: TicketX, title: 'Productos agotados señalados' },
   { icon: ImageIcon, title: 'Muestra fotografías atractivas' },
   { icon: FolderTree, title: 'Organiza tu carta por categorías' },
   { icon: Smartphone, title: 'Compatible con cualquier smartphone' },
@@ -155,6 +155,14 @@ export function QRMenuDemo() {
           </h2>
           <p className="mt-4 text-base leading-relaxed text-mist sm:text-lg">
             Una experiencia más cómoda para tus clientes. Una carta moderna, visual y siempre actualizada para tu negocio.
+          </p>
+          <p className="mt-3 text-sm text-mist/80">
+            Es un producto independiente de la página web: tus clientes consultan la carta en la mesa y piden al mesero. ¿Buscas un sitio
+            web completo para tu restaurante?{' '}
+            <a href="/demos/aura-restaurant" className="font-semibold text-electric-300 underline-offset-2 hover:underline">
+              Mira la demo de Aura Restaurant
+            </a>
+            .
           </p>
         </Reveal>
 
@@ -341,6 +349,10 @@ export function QRMenuDemo() {
             <h3 className="text-[1.75rem] leading-tight font-extrabold tracking-[-0.03em] text-white sm:text-4xl">
               Una carta moderna, <span className="text-gradient">sin reimprimir.</span>
             </h3>
+            <p className="mx-auto mt-3 max-w-2xl text-mist">
+              Nosotros nos encargamos de mantenerla al día: nos envías los cambios de precios, platos nuevos o productos agotados y los
+              publicamos por ti, según las condiciones acordadas.
+            </p>
           </Reveal>
           <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {benefits.map((b, i) => (
@@ -376,9 +388,9 @@ export function QRMenuDemo() {
                 visual, moderna y fácil de consultar.
               </p>
             </div>
-            <a href={whatsappLink(messages.menu)} target="_blank" rel="noopener noreferrer" className={buttonClass({ size: 'lg', className: 'shrink-0' })}>
+            <a {...contactLink(messages.menu)} className={buttonClass({ size: 'lg', className: 'shrink-0' })}>
               <span className="relative inline-flex items-center gap-2">
-                <WhatsAppIcon className="size-5" /> Quiero mi menú digital
+                <ContactIcon className="size-5" /> Quiero mi menú digital
               </span>
             </a>
           </div>

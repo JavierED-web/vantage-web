@@ -5,6 +5,8 @@ import { img } from '../../lib/utils'
 export const novaFont = { fontFamily: '"Anton", Impact, sans-serif' }
 
 export default function FitnessHero({ preview }: DemoHeroProps) {
+  // En la miniatura del portafolio el título no es un encabezado (evita varios h1 en la página).
+  const Title = preview ? 'p' : 'h1'
   return (
     <div className="@container bg-black text-white">
       <section className={`relative overflow-hidden ${preview ? 'min-h-[800px]' : ''}`}>
@@ -26,11 +28,11 @@ export default function FitnessHero({ preview }: DemoHeroProps) {
             <p className="inline-block -skew-x-12 bg-white/10 px-3 py-1 text-xs font-bold tracking-[0.2em] text-[#C6FF00] uppercase">
               Abierto 5 a. m. – 11 p. m.
             </p>
-            <h1 className="mt-6 text-[5.5rem] leading-[0.85] uppercase @5xl:text-[10rem]" style={novaFont}>
+            <Title className="mt-6 text-[5.5rem] leading-[0.85] uppercase @5xl:text-[10rem]" style={novaFont}>
               Supera
               <br />
               tu <span className="text-[#C6FF00]">límite</span>
-            </h1>
+            </Title>
             <p className="mt-8 max-w-md text-lg text-white/60">
               Entrenamiento funcional, fuerza y cardio con coaches certificados. Tu primera semana va por nuestra cuenta.
             </p>

@@ -1,19 +1,24 @@
-import { Suspense, useEffect } from 'react'
+import { Suspense } from 'react'
+import { useSeo } from '../lib/seo'
 import { ArrowLeft, Loader2 } from 'lucide-react'
 import { demos } from '../demos/registry'
 import { getProject, projects } from '../data/projects'
-import { messages, whatsappLink } from '../config/site'
+import { messages, contactLink } from '../config/site'
 import { Link } from '../lib/router'
 import { LogoMark } from '../components/ui/Logo'
-import { WhatsAppIcon } from '../components/layout/WhatsAppButton'
+import { ContactIcon } from '../components/layout/WhatsAppButton'
 
 export default function DemoPage({ slug }: { slug: string }) {
   const project = getProject(slug)
   const entry = demos[slug]
 
-  useEffect(() => {
-    document.title = project ? `${project.name} · Demo de Vantage Web` : 'Demo no encontrada · Vantage Web'
-  }, [project])
+  useSeo({
+    title: project ? `${project.name}: demo de ${project.category.toLowerCase()} | Vantage Web` : 'Demo no encontrada | Vantage Web',
+    description: project
+      ? `Proyecto conceptual de Vantage Web. ${project.description} Ideal para: ${project.idealFor}`
+      : 'Esta demostración no existe. Explora el portafolio de Vantage Web.',
+    path: `/demos/${slug}`,
+  })
 
   if (!project || !entry) {
     return (
@@ -53,12 +58,10 @@ export default function DemoPage({ slug }: { slug: string }) {
             Siguiente: {next.name}
           </Link>
           <a
-            href={whatsappLink(messages.similar(project.name))}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...contactLink(messages.similar(project.name))}
             className="flex shrink-0 items-center gap-2 rounded-full bg-white px-3 py-2 text-sm font-semibold text-ink transition hover:bg-white/90 sm:px-4"
           >
-            <WhatsAppIcon className="size-4 text-[#1faa53]" />
+            <ContactIcon className="size-4 text-[#1faa53]" />
             <span className="hidden sm:inline">Quiero un diseño así</span>
             <span className="sm:hidden">Lo quiero</span>
           </a>

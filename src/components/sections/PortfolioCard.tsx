@@ -1,6 +1,6 @@
 import { ArrowUpRight, Eye } from 'lucide-react'
 import type { Project } from '../../data/projects'
-import { messages, whatsappLink } from '../../config/site'
+import { messages, contactLink } from '../../config/site'
 import { Link } from '../../lib/router'
 import { BrowserFrame, DemoPreview } from '../ui/DemoPreview'
 
@@ -39,7 +39,20 @@ export function PortfolioCard({ project }: { project: Project }) {
           <span className="text-[11px] text-mist/70">{project.style}</span>
         </div>
         <h3 className="mt-2 text-xl font-bold tracking-tight text-white">{project.name}</h3>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-mist">{project.description}</p>
+        <p className="mt-2 text-sm leading-relaxed text-mist">{project.description}</p>
+        <p className="mt-3 flex-1 text-[13px] leading-relaxed text-white/75">
+          <span className="font-semibold text-white">Ideal para:</span> {project.idealFor}
+          {project.slug === 'aura-restaurant' && (
+            <>
+              {' '}
+              ¿Solo necesitas la carta?{' '}
+              <a href="#menu-qr" className="font-semibold text-electric-300 underline-offset-2 hover:underline">
+                Mira la carta digital QR
+              </a>
+              .
+            </>
+          )}
+        </p>
         <ul className="mt-4 flex flex-wrap gap-1.5">
           {project.features.map((f) => (
             <li key={f} className="rounded-full bg-white/5 px-2.5 py-1 text-[11px] font-medium text-white/70">
@@ -55,9 +68,7 @@ export function PortfolioCard({ project }: { project: Project }) {
             Ver demostración <ArrowUpRight className="size-4" aria-hidden />
           </Link>
           <a
-            href={whatsappLink(messages.similar(project.name))}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...contactLink(messages.similar(project.name))}
             className="inline-flex h-10 items-center justify-center rounded-full px-4 text-sm font-semibold text-mist ring-1 ring-white/10 transition hover:text-white hover:ring-white/25"
           >
             Quiero uno similar

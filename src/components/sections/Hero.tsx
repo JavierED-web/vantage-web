@@ -1,5 +1,7 @@
-import { ArrowRight, Gauge, MessageCircle, Smartphone, Sparkles } from 'lucide-react'
+import { ArrowRight, Check, Gauge, MessageCircle, Smartphone, Sparkles } from 'lucide-react'
+import { contactLink, messages } from '../../config/site'
 import { scrollToId } from '../../lib/utils'
+import { ContactIcon } from '../layout/WhatsAppButton'
 import { buttonClass } from '../ui/Button'
 import { BrowserFrame, DemoPreview } from '../ui/DemoPreview'
 
@@ -33,7 +35,7 @@ export function Hero() {
               <Sparkles className="size-3.5" aria-hidden />
             </span>
             <span>
-              <strong className="font-semibold text-white">Oferta de lanzamiento</strong>
+              <strong className="font-semibold text-white">Oferta<span className="hidden min-[400px]:inline"> de lanzamiento</span></strong>
               <span className="hidden sm:inline"> · páginas web</span> desde $350.000
             </span>
             <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
@@ -45,19 +47,32 @@ export function Hero() {
             Tu negocio merece una presencia digital <span className="text-gradient">a otro nivel.</span>
           </h1>
           <p className="animate-fade-up mx-auto mt-6 max-w-2xl text-base leading-relaxed text-mist sm:text-lg" style={{ animationDelay: '160ms' }}>
-            Diseñamos experiencias web modernas, estratégicas y profesionales que ayudan a los negocios a destacar, atraer clientes y
-            crecer en internet.
+            Diseñamos y desarrollamos <strong className="font-semibold text-white">páginas web, landing pages, tiendas online y cartas
+            digitales QR</strong> para negocios que quieren verse profesionales en internet y conseguir más clientes.
           </p>
           <div className="animate-fade-up mt-9 flex flex-col justify-center gap-3 sm:flex-row" style={{ animationDelay: '240ms' }}>
-            <a href="#disenos" onClick={go('disenos')} className={buttonClass({ size: 'lg' })}>
+            <a {...contactLink(messages.quote)} className={buttonClass({ size: 'lg' })}>
               <span className="relative inline-flex items-center gap-2">
-                Explorar diseños <ArrowRight className="size-4 transition-transform group-hover/btn:translate-x-1" />
+                <ContactIcon className="size-5" /> Solicitar cotización
               </span>
             </a>
-            <a href="#contacto" onClick={go('contacto')} className={buttonClass({ variant: 'secondary', size: 'lg' })}>
-              <span className="relative">Crear mi página web</span>
+            <a href="#disenos" onClick={go('disenos')} className={buttonClass({ variant: 'secondary', size: 'lg' })}>
+              <span className="relative inline-flex items-center gap-2">
+                Explorar proyectos <ArrowRight className="size-4 transition-transform group-hover/btn:translate-x-1" aria-hidden />
+              </span>
             </a>
           </div>
+          <ul
+            className="animate-fade-up mt-7 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-mist"
+            style={{ animationDelay: '300ms' }}
+            aria-label="Lo que incluye trabajar con nosotros"
+          >
+            {['Diseño a medida', 'Adaptado a celulares', 'Precio claro antes de empezar'].map((t) => (
+              <li key={t} className="flex items-center gap-1.5">
+                <Check className="size-4 text-electric-300" aria-hidden /> {t}
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Composición de pantallas */}

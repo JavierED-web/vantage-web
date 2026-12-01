@@ -10,6 +10,8 @@ interface Props extends DemoHeroProps {
 }
 
 export default function TechHero({ preview, cartCount = 0, onOpenCart }: Props) {
+  // En la miniatura del portafolio el título no es un encabezado (evita varios h1 en la página).
+  const Title = preview ? 'p' : 'h1'
   const w = preview ? 500 : 900
   return (
     <div className="@container bg-[#F4F5F7] text-[#0B0D12]" style={techFont}>
@@ -35,9 +37,9 @@ export default function TechHero({ preview, cartCount = 0, onOpenCart }: Props) 
         <div className="mx-auto grid max-w-6xl gap-4 px-6 pb-12 @5xl:grid-cols-4 @5xl:grid-rows-2">
           <div className="relative overflow-hidden rounded-3xl bg-[#0B0D12] p-8 text-white @5xl:col-span-2 @5xl:row-span-2 @5xl:p-10">
             <p className="text-sm font-medium text-[#7FA3FF]">Nuevo lanzamiento</p>
-            <h1 className="relative z-10 mt-3 max-w-sm text-5xl leading-[1] font-bold tracking-tight @5xl:text-6xl">
+            <Title className="relative z-10 mt-3 max-w-sm text-5xl leading-[1] font-bold tracking-tight @5xl:text-6xl">
               Tecnología que se adapta a ti.
-            </h1>
+            </Title>
             <p className="relative z-10 mt-4 max-w-xs text-white/60">Hasta 24 cuotas sin interés en equipos seleccionados.</p>
             <a href="#tech-productos" className="relative z-10 mt-8 inline-flex items-center gap-2 rounded-full bg-[#2F6BFF] px-6 py-3.5 font-medium">
               Comprar ahora <ArrowRight className="size-4" />

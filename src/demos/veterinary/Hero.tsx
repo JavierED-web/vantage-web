@@ -5,6 +5,8 @@ import { img } from '../../lib/utils'
 export const vetFont = { fontFamily: '"Fraunces", Georgia, serif' }
 
 export default function VetHero({ preview }: DemoHeroProps) {
+  // En la miniatura del portafolio el título no es un encabezado (evita varios h1 en la página).
+  const Title = preview ? 'p' : 'h1'
   return (
     <div className="@container bg-[#FAF8F3] text-[#202824]">
       <section className={`relative overflow-hidden ${preview ? 'min-h-[800px]' : ''}`}>
@@ -31,9 +33,9 @@ export default function VetHero({ preview }: DemoHeroProps) {
             <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#3D8B72] shadow-sm">
               <span className="size-2 rounded-full bg-emerald-500" /> Urgencias abiertas 24/7
             </p>
-            <h1 className="mt-6 text-5xl leading-[1.02] font-medium tracking-tight text-[#173F35] @5xl:text-7xl" style={vetFont}>
+            <Title className="mt-6 text-5xl leading-[1.02] font-medium tracking-tight text-[#173F35] @5xl:text-7xl" style={vetFont}>
               El bienestar de tu mascota, <em className="text-[#3D8B72]">nuestra prioridad.</em>
-            </h1>
+            </Title>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-[#5B6862]">
               Medicina veterinaria con calma, tecnología moderna y un equipo que trata a tu compañero como familia.
             </p>

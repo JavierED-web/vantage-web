@@ -1,4 +1,5 @@
-import { whatsappLink } from '../../config/site'
+import { MessageSquareText } from 'lucide-react'
+import { hasWhatsApp, whatsappLink } from '../../config/site'
 import { cn } from '../../lib/utils'
 
 export function WhatsAppIcon({ className }: { className?: string }) {
@@ -9,14 +10,20 @@ export function WhatsAppIcon({ className }: { className?: string }) {
   )
 }
 
-/** Botón flotante para iniciar conversación con un mensaje de cotización. */
+/** Icono para botones de contacto: WhatsApp si está configurado; si no, un icono neutro. */
+export function ContactIcon({ className }: { className?: string }) {
+  return hasWhatsApp ? <WhatsAppIcon className={className} /> : <MessageSquareText className={className} aria-hidden />
+}
+
+/** Botón flotante para iniciar conversación con un mensaje de cotización. Solo aparece si hay WhatsApp configurado. */
 export function WhatsAppButton({ message, className }: { message?: string; className?: string }) {
+  if (!hasWhatsApp) return null
   return (
     <a
       href={whatsappLink(message)}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Cotizar por WhatsApp"
+      aria-label="Escríbenos por WhatsApp para cotizar"
       className={cn(
         'group fixed right-4 bottom-4 z-40 flex h-14 items-center rounded-full bg-[#25D366] text-white shadow-[0_12px_32px_-8px_rgb(37_211_102/0.55)] transition-all duration-300 hover:-translate-y-1 sm:right-6 sm:bottom-6',
         className,
@@ -27,7 +34,7 @@ export function WhatsAppButton({ message, className }: { message?: string; class
         <WhatsAppIcon className="relative size-7" />
       </span>
       <span className="max-w-0 overflow-hidden text-sm font-semibold whitespace-nowrap transition-all duration-300 group-hover:max-w-40 group-hover:pr-5">
-        Cotiza gratis
+        Cotiza tu web
       </span>
     </a>
   )

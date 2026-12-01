@@ -6,6 +6,8 @@ export const bakeryFont = { fontFamily: '"DM Serif Display", Georgia, serif' }
 export const scriptFont = { fontFamily: '"Caveat", cursive' }
 
 export default function BakeryHero({ preview }: DemoHeroProps) {
+  // En la miniatura del portafolio el título no es un encabezado (evita varios h1 en la página).
+  const Title = preview ? 'p' : 'h1'
   return (
     <div className="@container bg-[#FFF7F0] text-[#4A2E22]">
       <section className={`relative overflow-hidden ${preview ? 'min-h-[800px]' : ''}`}>
@@ -25,9 +27,9 @@ export default function BakeryHero({ preview }: DemoHeroProps) {
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 pt-6 pb-20 @5xl:grid-cols-2">
           <div>
             <p className="-rotate-2 text-4xl text-[#E77E95]" style={scriptFont}>horneado cada mañana</p>
-            <h1 className="mt-2 text-6xl leading-[0.98] @5xl:text-[6.5rem]" style={bakeryFont}>
+            <Title className="mt-2 text-6xl leading-[0.98] @5xl:text-[6.5rem]" style={bakeryFont}>
               Pequeños placeres, <em className="text-[#C8603F]">hechos a mano</em>
-            </h1>
+            </Title>
             <p className="mt-6 max-w-md text-lg text-[#4A2E22]/70">
               Pan de masa madre, croissants de mantequilla y tortas para cada celebración. Sin conservantes, con mucho cariño.
             </p>

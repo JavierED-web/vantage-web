@@ -5,6 +5,8 @@ import { img } from '../../lib/utils'
 export const luxeFont = { fontFamily: '"Marcellus", Georgia, serif' }
 
 export default function PropertiesHero({ preview }: DemoHeroProps) {
+  // En la miniatura del portafolio el título no es un encabezado (evita varios h1 en la página).
+  const Title = preview ? 'p' : 'h1'
   return (
     <div className="@container bg-[#F7F4EF] text-[#1C1A17]">
       <section className={`relative ${preview ? 'min-h-[800px]' : ''}`}>
@@ -21,11 +23,11 @@ export default function PropertiesHero({ preview }: DemoHeroProps) {
 
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid items-end gap-6 pt-6 @5xl:grid-cols-[1fr_auto] @5xl:pt-10">
-            <h1 className="text-5xl leading-[1.05] @5xl:text-[5.5rem]" style={luxeFont}>
+            <Title className="text-5xl leading-[1.05] @5xl:text-[5.5rem]" style={luxeFont}>
               Espacios que elevan
               <br />
               tu forma de vivir
-            </h1>
+            </Title>
             <p className="max-w-xs text-[#1C1A17]/60">
               Residencias exclusivas en Bogotá, Medellín y Cartagena, seleccionadas una a una.
             </p>

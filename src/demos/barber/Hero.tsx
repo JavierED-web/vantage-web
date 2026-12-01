@@ -5,6 +5,8 @@ import { img } from '../../lib/utils'
 export const barberFont = { fontFamily: '"Bebas Neue", Impact, sans-serif' }
 
 export default function BarberHero({ preview }: DemoHeroProps) {
+  // En la miniatura del portafolio el título no es un encabezado (evita varios h1 en la página).
+  const Title = preview ? 'p' : 'h1'
   return (
     <div className="@container bg-[#121010] text-[#F1E9DC]">
       <section className={`relative overflow-hidden ${preview ? 'min-h-[800px]' : ''}`}>
@@ -34,9 +36,9 @@ export default function BarberHero({ preview }: DemoHeroProps) {
             <p className="flex items-center gap-3 text-sm tracking-[0.3em] text-[#D4A15A] uppercase">
               <span className="h-px w-10 bg-[#D4A15A]" /> Est. 2015 · Medellín
             </p>
-            <h1 className="mt-6 text-[5rem] leading-[0.9] @5xl:text-[8rem]" style={barberFont}>
+            <Title className="mt-6 text-[5rem] leading-[0.9] @5xl:text-[8rem]" style={barberFont}>
               El arte del <span className="text-[#D4A15A]">buen corte</span>
-            </h1>
+            </Title>
             <p className="mt-6 max-w-md text-lg text-[#F1E9DC]/60">
               Cortes clásicos, fades precisos y afeitado con toalla caliente. Una experiencia de barbería como debe ser.
             </p>

@@ -1,11 +1,11 @@
-import { ArrowUpRight, Check, QrCode, Sparkles, Zap } from 'lucide-react'
-import { launchOffer, plans, formatCOP } from '../../data/offer'
-import { messages, whatsappLink } from '../../config/site'
+import { ArrowUpRight, Check, Minus, QrCode, Sparkles, Zap } from 'lucide-react'
+import { launchOffer, plans, pricingNote, formatCOP } from '../../data/offer'
+import { messages, contactLink } from '../../config/site'
 import { cn, scrollToId } from '../../lib/utils'
 import { SectionHeading } from '../ui/SectionHeading'
 import { Reveal } from '../ui/Reveal'
 import { buttonClass } from '../ui/Button'
-import { WhatsAppIcon } from '../layout/WhatsAppButton'
+import { ContactIcon } from '../layout/WhatsAppButton'
 
 export function Offer() {
   return (
@@ -20,7 +20,7 @@ export function Offer() {
               Una solución, <span className="text-gradient">no solo una página.</span>
             </>
           }
-          description="Precios claros desde el primer mensaje. Elige el punto de partida y lo ajustamos a lo que tu negocio necesita."
+          description="Precios de referencia desde el primer mensaje, para que sepas cuánto invertir antes de empezar."
         />
 
         {/* Oferta de lanzamiento */}
@@ -58,13 +58,11 @@ export function Offer() {
               </p>
               <p className="mt-3 text-sm leading-relaxed text-mist">{launchOffer.priceNote}</p>
               <a
-                href={whatsappLink(messages.offer)}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...contactLink(messages.offer)}
                 className={buttonClass({ size: 'lg', className: 'mt-7 w-full' })}
               >
                 <span className="relative inline-flex items-center gap-2">
-                  <WhatsAppIcon className="size-5" /> Quiero esta oferta
+                  <ContactIcon className="size-5" /> Quiero esta oferta
                 </span>
               </a>
               <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-mist">
@@ -78,7 +76,7 @@ export function Offer() {
         <div className="mt-16 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
           <Reveal>
             <h3 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Paquetes</h3>
-            <p className="mt-1 text-sm text-mist">Precios iniciales en pesos colombianos.</p>
+            <p className="mt-1 text-sm text-mist">Elige un punto de partida: lo ajustamos a lo que tu negocio necesita.</p>
           </Reveal>
         </div>
 
@@ -95,29 +93,39 @@ export function Offer() {
               >
                 {plan.featured && (
                   <span className="bg-brand-gradient absolute -top-3 left-6 rounded-full px-3 py-1 text-[11px] font-bold tracking-wide text-white">
-                    Más elegido
+                    Recomendado
                   </span>
                 )}
                 <h4 className="text-lg font-bold text-white">{plan.name}</h4>
-                <p className="mt-1 min-h-10 text-sm text-mist">{plan.tagline}</p>
+                <p className="mt-1 text-sm font-semibold text-white/85">{plan.solves}</p>
+                <p className="mt-1 text-[13px] text-mist">{plan.idealFor}</p>
                 <p className="mt-5 text-xs font-semibold text-mist">Desde</p>
-                <p className="text-3xl font-extrabold tracking-[-0.03em] text-white">{formatCOP(plan.priceFrom)}</p>
-                <ul className="mt-6 flex-1 space-y-2.5 border-t border-white/5 pt-5">
-                  {plan.features.map((f) => (
+                <p className="text-3xl font-extrabold tracking-[-0.03em] text-white">
+                  {formatCOP(plan.priceFrom)} <span className="text-xs font-bold tracking-normal text-mist">COP</span>
+                </p>
+                <ul className="mt-6 flex-1 space-y-2.5 border-t border-white/5 pt-5" aria-label={`Incluye el paquete ${plan.name}`}>
+                  {plan.includes.map((f) => (
                     <li key={f} className="flex items-start gap-2 text-sm text-white/80">
                       <Check className="mt-0.5 size-4 shrink-0 text-electric-300" aria-hidden /> {f}
                     </li>
                   ))}
                 </ul>
+                {plan.excludes && (
+                  <ul className="mt-4 space-y-1.5" aria-label={`No incluye el paquete ${plan.name}`}>
+                    {plan.excludes.map((f) => (
+                      <li key={f} className="flex items-start gap-2 text-xs text-mist">
+                        <Minus className="mt-0.5 size-3.5 shrink-0" aria-hidden /> No incluye: {f.charAt(0).toLowerCase() + f.slice(1)}
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 {plan.id === 'menu' && (
-                  <a href="#menu-qr" onClick={(e) => { e.preventDefault(); scrollToId('menu-qr') }} className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-electric-300 hover:text-white">
+                  <a href="#menu-qr" onClick={(e) => { e.preventDefault(); scrollToId('menu-qr') }} className="mt-4 inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-electric-300 hover:text-white">
                     <QrCode className="size-4" aria-hidden /> Probar la demo interactiva
                   </a>
                 )}
                 <a
-                  href={whatsappLink(messages.plan(plan.name))}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...contactLink(messages.plan(plan.name))}
                   className={cn(
                     'mt-7 inline-flex h-11 items-center justify-center gap-1.5 rounded-full text-sm font-semibold transition',
                     plan.featured ? 'bg-white text-ink hover:bg-white/90' : 'text-white ring-1 ring-white/15 hover:bg-white/5 hover:ring-white/30',
@@ -131,11 +139,10 @@ export function Offer() {
         </div>
 
         <Reveal className="glass mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl px-6 py-5 text-center sm:flex-row sm:text-left">
-          <p className="text-sm text-mist">
-            <strong className="text-white">No competimos por ser los más baratos.</strong> Competimos por calidad visual, rapidez y
-            atención personalizada.
+          <p className="text-sm leading-relaxed text-mist">
+            <strong className="text-white">Precios iniciales en pesos colombianos.</strong> {pricingNote}
           </p>
-          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="shrink-0 text-sm font-semibold text-electric-300 hover:text-white">
+          <a {...contactLink()} className="inline-block shrink-0 py-2.5 text-sm font-semibold text-electric-300 hover:text-white">
             ¿Dudas? Escríbenos →
           </a>
         </Reveal>

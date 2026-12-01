@@ -5,6 +5,8 @@ import { img } from '../../lib/utils'
 export const dentalFont = { fontFamily: '"Outfit", ui-sans-serif, sans-serif' }
 
 export default function DentalHero({ preview }: DemoHeroProps) {
+  // En la miniatura del portafolio el título no es un encabezado (evita varios h1 en la página).
+  const Title = preview ? 'p' : 'h1'
   return (
     <div className="@container bg-white text-[#0F2A3A]" style={dentalFont}>
       <section className={`relative overflow-hidden bg-gradient-to-br from-[#E9FAFB] via-white to-white ${preview ? 'min-h-[800px]' : ''}`}>
@@ -29,9 +31,9 @@ export default function DentalHero({ preview }: DemoHeroProps) {
             <p className="inline-flex items-center gap-2 rounded-full bg-[#14B8C4]/10 px-3 py-1.5 text-sm font-medium text-[#0E8A93]">
               <ShieldCheck className="size-4" /> Odontología sin dolor
             </p>
-            <h1 className="mt-6 text-5xl leading-[1.05] font-semibold tracking-tight @5xl:text-7xl">
+            <Title className="mt-6 text-5xl leading-[1.05] font-semibold tracking-tight @5xl:text-7xl">
               Una sonrisa sana empieza con <span className="text-[#14B8C4]">confianza</span>.
-            </h1>
+            </Title>
             <p className="mt-6 max-w-lg text-lg text-[#0F2A3A]/60">
               Ortodoncia invisible, implantes y estética dental con tecnología digital y especialistas certificados.
             </p>

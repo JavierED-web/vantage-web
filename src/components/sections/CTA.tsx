@@ -1,8 +1,8 @@
 import { ArrowRight } from 'lucide-react'
-import { whatsappLink } from '../../config/site'
+import { contactLink, messages } from '../../config/site'
 import { scrollToId } from '../../lib/utils'
 import { Reveal } from '../ui/Reveal'
-import { WhatsAppIcon } from '../layout/WhatsAppButton'
+import { ContactIcon } from '../layout/WhatsAppButton'
 
 export function CTA() {
   return (
@@ -15,23 +15,23 @@ export function CTA() {
           <h2 id="cta-title" className="mx-auto max-w-2xl text-[2.1rem] leading-[1.05] font-extrabold tracking-[-0.03em] text-balance text-white sm:text-6xl">
             ¿Listo para llevar tu negocio a internet?
           </h2>
-          <p className="mx-auto mt-5 max-w-md text-lg text-white/80">Tu próxima página web puede ser el comienzo de algo grande.</p>
+          <p className="mx-auto mt-5 max-w-lg text-lg text-white/85">
+            Cuéntanos qué vendes y a quién. Te proponemos la web que necesitas, con un precio claro desde el inicio.
+          </p>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-            <button
-              type="button"
-              onClick={() => scrollToId('contacto')}
+            <a
+              {...contactLink(messages.quote)}
               className="group inline-flex h-14 items-center justify-center gap-2 rounded-full bg-white px-7 font-semibold text-ink transition hover:-translate-y-0.5 active:scale-95"
             >
-              Cotizar mi página web <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
-            </button>
-            <a
-              href={whatsappLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-ink/30 px-7 font-semibold text-white ring-1 ring-white/30 backdrop-blur transition hover:-translate-y-0.5 hover:bg-ink/40 active:scale-95"
-            >
-              <WhatsAppIcon className="size-5" /> Hablar por WhatsApp
+              <ContactIcon className="size-5 text-[#1faa53]" /> Quiero una página web
             </a>
+            <button
+              type="button"
+              onClick={() => scrollToId('disenos')}
+              className="group inline-flex h-14 items-center justify-center gap-2 rounded-full bg-ink/30 px-7 font-semibold text-white ring-1 ring-white/30 backdrop-blur transition hover:-translate-y-0.5 hover:bg-ink/40 active:scale-95"
+            >
+              Explorar nuestros diseños <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+            </button>
           </div>
         </div>
       </Reveal>

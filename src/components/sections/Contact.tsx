@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { AlertCircle, Clock, MapPin, Send } from 'lucide-react'
-import { site, whatsappLink } from '../../config/site'
+import { AlertCircle, Mail, MapPin, MessageSquareText, Send } from 'lucide-react'
+import { hasWhatsApp, site, whatsappLink } from '../../config/site'
 import { cn } from '../../lib/utils'
 import { SectionHeading } from '../ui/SectionHeading'
 import { Reveal } from '../ui/Reveal'
 import { Button } from '../ui/Button'
-import { WhatsAppIcon } from '../layout/WhatsAppButton'
+import { ContactIcon, WhatsAppIcon } from '../layout/WhatsAppButton'
 
 const projectTypes = ['Página web para mi negocio', 'Landing page', 'Tienda online', 'Rediseño de mi web actual', 'Aún no lo sé']
 
@@ -56,7 +56,9 @@ export function Contact() {
     ]
       .filter(Boolean)
       .join('\n')
-    window.open(whatsappLink(text), '_blank', 'noopener,noreferrer')
+    // Envía por el canal configurado: WhatsApp o, si no existe, correo electrónico.
+    if (hasWhatsApp) window.open(whatsappLink(text), '_blank', 'noopener,noreferrer')
+    else if (site.email) window.location.href = `mailto:${site.email}?subject=${encodeURIComponent('Cotización de página web')}&body=${encodeURIComponent(text)}`
     setSent(true)
   }
 
@@ -69,7 +71,7 @@ export function Contact() {
 
   return (
     <section id="contacto" className="relative py-24 sm:py-32">
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+      <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 [&>*]:min-w-0">
         <div>
           <SectionHeading
             align="left"
@@ -79,16 +81,30 @@ export function Contact() {
                 Cuéntanos sobre <span className="text-gradient">tu proyecto</span>
               </>
             }
-            description="Completa el formulario y se abrirá WhatsApp con tu mensaje listo para enviar. Te respondemos con una propuesta sin compromiso."
+            description={
+              hasWhatsApp
+                ? 'Completa el formulario y se abrirá WhatsApp con tu mensaje listo para enviar. Te respondemos con una propuesta sin compromiso.'
+                : 'Completa el formulario con los datos de tu proyecto y te respondemos con una propuesta sin compromiso.'
+            }
           />
           <Reveal delay={100} as="ul" className="mt-8 space-y-4 text-sm text-mist">
+            {hasWhatsApp && (
+              <li className="flex items-center gap-3">
+                <span className="glass grid size-10 place-items-center rounded-xl text-[#25D366]"><WhatsAppIcon className="size-5" /></span>
+                Respuesta por WhatsApp
+              </li>
+            )}
+            {site.email && (
+              <li>
+                <a href={`mailto:${site.email}`} className="flex items-center gap-3 transition hover:text-white">
+                  <span className="glass grid size-10 place-items-center rounded-xl text-electric-300"><Mail className="size-5" aria-hidden /></span>
+                  {site.email}
+                </a>
+              </li>
+            )}
             <li className="flex items-center gap-3">
-              <span className="glass grid size-10 place-items-center rounded-xl text-[#25D366]"><WhatsAppIcon className="size-5" /></span>
-              Respuesta por WhatsApp
-            </li>
-            <li className="flex items-center gap-3">
-              <span className="glass grid size-10 place-items-center rounded-xl text-electric-300"><Clock className="size-5" aria-hidden /></span>
-              Cotización en menos de 24 horas hábiles
+              <span className="glass grid size-10 place-items-center rounded-xl text-electric-300"><MessageSquareText className="size-5" aria-hidden /></span>
+              Propuesta y precio claros antes de empezar
             </li>
             <li className="flex items-center gap-3">
               <span className="glass grid size-10 place-items-center rounded-xl text-violet-300"><MapPin className="size-5" aria-hidden /></span>
@@ -135,11 +151,18 @@ export function Contact() {
                 <textarea id="c-message" rows={4} value={form.message} onChange={set('message')} placeholder="¿Tienes logo? ¿Alguna web que te guste? ¿Para cuándo la necesitas?" className={cn(field, 'h-auto resize-y border-white/10 py-3')} />
               </div>
             </div>
-            <Button type="submit" size="lg" className="mt-6 w-full">
-              <WhatsAppIcon className="size-5" /> Enviar por WhatsApp <Send className="size-4" aria-hidden />
+            <Button type="submit" size="lg" className="mt-6 w-full" disabled={!hasWhatsApp && !site.email}>
+              <ContactIcon className="size-5" /> {hasWhatsApp ? 'Enviar por WhatsApp' : site.email ? 'Enviar por correo' : 'Enviar solicitud'}{' '}
+              <Send className="size-4" aria-hidden />
             </Button>
             <p className="mt-3 text-center text-xs text-mist" aria-live="polite">
-              {sent ? 'Se abrió WhatsApp en una nueva pestaña con tu mensaje. ¡Solo falta enviarlo!' : 'No guardamos tus datos: el mensaje se envía directamente desde tu WhatsApp.'}
+              {!hasWhatsApp && !site.email
+                ? 'Muy pronto habilitaremos nuestros canales de contacto.'
+                : sent
+                  ? hasWhatsApp
+                    ? 'Se abrió WhatsApp en una nueva pestaña con tu mensaje. ¡Solo falta enviarlo!'
+                    : 'Se abrió tu aplicación de correo con el mensaje listo para enviar.'
+                  : `No guardamos tus datos: el mensaje se envía directamente desde tu ${hasWhatsApp ? 'WhatsApp' : 'correo'}.`}
             </p>
           </form>
         </Reveal>

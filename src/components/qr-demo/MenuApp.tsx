@@ -67,6 +67,9 @@ export function MenuApp({ embedded = false }: MenuAppProps) {
   }
 
   const current = categories.find((c) => c.id === cat)!
+  // Dentro de la página de Vantage Web la carta no aporta encabezados propios.
+  const Title = embedded ? 'p' : 'h1'
+  const Subtitle = embedded ? 'p' : 'h2'
 
   return (
     <div className={cn('relative bg-[#FBF6EE] text-[#1F1A17]', embedded ? 'size-full overflow-hidden' : 'min-h-dvh')}>
@@ -97,7 +100,7 @@ export function MenuApp({ embedded = false }: MenuAppProps) {
               </span>
               {restaurant.hours}
             </p>
-            <h1 className="mt-2 text-[28px] leading-none font-medium" style={serif}>{restaurant.name}</h1>
+            <Title className="mt-2 text-[28px] leading-none font-medium" style={serif}>{restaurant.name}</Title>
             <p className="mt-1.5 text-[14px] text-[#C2562F] italic" style={serif}>{restaurant.tagline}</p>
             <p className="mt-2 text-[12.5px] leading-relaxed text-[#1F1A17]/60">{restaurant.description}</p>
             <div className="mt-4 flex items-center gap-2.5 rounded-2xl bg-[#FBF6EE] p-3">
@@ -137,7 +140,7 @@ export function MenuApp({ embedded = false }: MenuAppProps) {
 
         {/* Productos */}
         <div ref={listRef} className="px-4 pb-6" role="tabpanel" aria-label={current.label}>
-          <h2 className="mt-1 mb-3 text-lg font-medium" style={serif}>{current.label}</h2>
+          <Subtitle className="mt-1 mb-3 text-lg font-medium" style={serif}>{current.label}</Subtitle>
           {loading ? (
             <ul className="space-y-3" aria-label="Cargando la carta">
               {[0, 1, 2].map((i) => (

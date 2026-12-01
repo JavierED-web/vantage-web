@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { useSeo } from '../lib/seo'
 import { Navbar } from '../components/layout/Navbar'
 import { Footer } from '../components/layout/Footer'
 import { WhatsAppButton } from '../components/layout/WhatsAppButton'
@@ -11,11 +12,18 @@ import { About } from '../components/sections/About'
 import { CTA } from '../components/sections/CTA'
 import { Contact } from '../components/sections/Contact'
 import { Offer } from '../components/sections/Offer'
+import { FAQ } from '../components/sections/FAQ'
 import { QRMenuDemo } from '../components/sections/QRMenuDemo'
 
 export default function Home() {
+  useSeo({
+    title: 'Vantage Web | Diseño y Desarrollo de Páginas Web',
+    description:
+      'En Vantage Web diseñamos páginas web modernas, landing pages y menús digitales QR para restaurantes y negocios. Impulsa tu presencia digital.',
+    path: '/',
+  })
+
   useEffect(() => {
-    document.title = 'Vantage Web · Diseño y desarrollo de páginas web'
     // Al volver desde una demo con un ancla (p. ej. /#disenos), desplaza a esa sección.
     const id = location.hash.slice(1)
     if (id) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView())
@@ -36,6 +44,7 @@ export default function Home() {
         <Offer />
         <QRMenuDemo />
         <About />
+        <FAQ />
         <CTA />
         <Contact />
       </main>

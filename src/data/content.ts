@@ -3,8 +3,8 @@ import {
   Gauge,
   LayoutTemplate,
   MessageCircle,
-  MonitorSmartphone,
   MousePointerClick,
+  QrCode,
   Palette,
   RefreshCcw,
   Search,
@@ -23,12 +23,12 @@ export interface Item {
 }
 
 export const services: Item[] = [
-  { icon: Building2, title: 'Diseño web empresarial', text: 'Sitios profesionales para empresas que buscan mejorar su presencia digital.' },
-  { icon: LayoutTemplate, title: 'Landing pages', text: 'Páginas para presentar productos, servicios o campañas y convertir visitantes en clientes.' },
-  { icon: ShoppingBag, title: 'Tiendas online', text: 'Experiencias digitales para vender tus productos en internet.' },
-  { icon: Store, title: 'Webs para negocios locales', text: 'Soluciones para restaurantes, barberías, panaderías, veterinarias, gimnasios y más.' },
-  { icon: RefreshCcw, title: 'Rediseño web', text: 'Modernizamos páginas antiguas para mejorar su apariencia, experiencia y rendimiento.' },
-  { icon: MonitorSmartphone, title: 'Diseño responsive', text: 'Webs que se ven y funcionan bien en celulares, tablets, laptops y computadores.' },
+  { icon: Building2, title: 'Diseño web empresarial', text: 'Un sitio que explica qué haces y por qué elegirte, pensado para que el visitante te contacte.' },
+  { icon: LayoutTemplate, title: 'Landing pages', text: 'Una sola página enfocada en un producto, servicio o campaña, con un objetivo claro: que te escriban.' },
+  { icon: ShoppingBag, title: 'Tiendas online', text: 'Tu catálogo de productos en internet, adaptado a la forma en que vendes y entregas.' },
+  { icon: Store, title: 'Webs para negocios locales', text: 'Servicios, horarios, ubicación y contacto en un solo lugar para restaurantes, barberías, veterinarias y más.' },
+  { icon: RefreshCcw, title: 'Rediseño web', text: 'Modernizamos tu página actual para que se vea profesional, cargue rápido y funcione bien en celulares.' },
+  { icon: QrCode, title: 'Cartas digitales QR', text: 'Tus clientes escanean el QR de la mesa y consultan platos, precios y disponibilidad desde su celular.' },
 ]
 
 export const benefits: Item[] = [

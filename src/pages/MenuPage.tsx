@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { useSeo } from '../lib/seo'
 import { MenuApp } from '../components/qr-demo/MenuApp'
 import { restaurant } from '../components/qr-demo/menuData'
 import { Link } from '../lib/router'
@@ -6,8 +7,14 @@ import { LogoMark } from '../components/ui/Logo'
 
 /** Menú de Casa Aurora a pantalla completa: es la página a la que apunta el código QR. */
 export default function MenuPage() {
+  useSeo({
+    title: `${restaurant.name}: carta digital QR (demo) | Vantage Web`,
+    description:
+      'Demo de carta digital con código QR para restaurantes: categorías, fotos, precios y disponibilidad de productos. Creada por Vantage Web.',
+    path: '/menu/casa-aurora',
+  })
+
   useEffect(() => {
-    document.title = `${restaurant.name} · Menú digital (demo de Vantage Web)`
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#FBF6EE')
     return () => document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#07070A')
   }, [])

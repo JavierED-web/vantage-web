@@ -13,15 +13,22 @@ npm run dev
 npm run build
 ```
 
-### WhatsApp
+### Datos de contacto y dominio
 
-El número **no está en el código**. Defínelo en `.env` (o en las variables de entorno de Vercel/Netlify):
+Ningún dato de contacto está en el código. Se definen en `.env` (copia `.env.example`) o en las variables de entorno de Netlify:
 
-```
-VITE_WHATSAPP_NUMBER=57XXXXXXXXXX
-```
+| Variable | Uso |
+|---|---|
+| `VITE_WHATSAPP_NUMBER` | Indicativo + número, solo dígitos. Colombia: `57` + 10 dígitos. |
+| `VITE_INSTAGRAM_URL` | Perfil oficial completo (`https://instagram.com/usuario`). Opcional. |
+| `VITE_CONTACT_EMAIL` | Correo de contacto. Opcional. |
+| `VITE_SITE_URL` | Dominio público. En Netlify, si falta, se usa la URL del sitio. |
 
-Solo dígitos, con indicativo de país. Si está vacío, los botones abren WhatsApp con el mensaje listo para que el usuario elija el contacto.
+Si el número de WhatsApp falta o no es válido, los botones llevan al formulario de contacto (no se generan enlaces rotos). Instagram y correo solo se muestran si están configurados. Toda la configuración vive en `src/config/site.ts`.
+
+### SEO
+
+El build genera `robots.txt`, `sitemap.xml` y la URL canónica a partir de `VITE_SITE_URL` (o de `URL` en Netlify). Cada ruta define su título y descripción con `useSeo` (`src/lib/seo.ts`).
 
 ## Estructura
 

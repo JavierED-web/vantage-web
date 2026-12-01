@@ -7,7 +7,7 @@ import { Logo } from '../ui/Logo'
 import { buttonClass } from '../ui/Button'
 
 // Incluye secciones sin enlace para no resaltar uno incorrecto.
-const ids = [...navLinks.map((l) => l.id), 'ventajas', 'proceso', 'menu-qr']
+const ids = [...navLinks.map((l) => l.id), 'ventajas', 'proceso', 'menu-qr', 'faq']
 
 export function Navbar() {
   const scrolled = useScrolled()
