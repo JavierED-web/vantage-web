@@ -24,12 +24,20 @@ export function Hero() {
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="animate-fade-up glass mx-auto inline-flex items-center gap-2 rounded-full py-1.5 pr-4 pl-1.5 text-sm text-mist">
+          <a
+            href="#planes"
+            onClick={go('planes')}
+            className="animate-fade-up glass group mx-auto inline-flex items-center gap-2 rounded-full py-1.5 pr-4 pl-1.5 text-sm text-mist transition hover:border-violet/50 hover:text-white"
+          >
             <span className="bg-brand-gradient grid size-6 place-items-center rounded-full text-white">
               <Sparkles className="size-3.5" aria-hidden />
             </span>
-            Estudio de diseño y desarrollo web
-          </p>
+            <span>
+              <strong className="font-semibold text-white">Oferta de lanzamiento</strong>
+              <span className="hidden sm:inline"> · páginas web</span> desde $350.000
+            </span>
+            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
+          </a>
           <h1
             className="animate-fade-up mt-7 text-[2.6rem] leading-[1.02] font-extrabold tracking-[-0.04em] text-balance sm:text-6xl lg:text-7xl"
             style={{ animationDelay: '80ms' }}

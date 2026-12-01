@@ -10,6 +10,7 @@ import { Process } from '../components/sections/Process'
 import { About } from '../components/sections/About'
 import { CTA } from '../components/sections/CTA'
 import { Contact } from '../components/sections/Contact'
+import { Offer } from '../components/sections/Offer'
 
 export default function Home() {
   useEffect(() => {
@@ -31,6 +32,7 @@ export default function Home() {
         <Services />
         <Benefits />
         <Process />
+        <Offer />
         <About />
         <CTA />
         <Contact />

@@ -17,6 +17,8 @@ export const site = {
 
 export const messages = {
   quote: '¡Hola, Vantage Web! Me gustaría cotizar una página web para mi negocio.',
+  offer: '¡Hola, Vantage Web! Me interesa la oferta de lanzamiento: una página web profesional para mi negocio.',
+  plan: (plan: string) => `¡Hola, Vantage Web! Me interesa el paquete ${plan}. ¿Me pueden dar más información?`,
   similar: (project: string) =>
     `¡Hola, Vantage Web! Vi la demo "${project}" en su portafolio y me gustaría un diseño similar para mi negocio.`,
 }
@@ -31,6 +33,7 @@ export const navLinks = [
   { id: 'inicio', label: 'Inicio' },
   { id: 'disenos', label: 'Diseños' },
   { id: 'servicios', label: 'Servicios' },
+  { id: 'planes', label: 'Planes' },
   { id: 'nosotros', label: 'Nosotros' },
   { id: 'contacto', label: 'Contacto' },
 ] as const
